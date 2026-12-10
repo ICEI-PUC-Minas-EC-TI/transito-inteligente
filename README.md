@@ -3,7 +3,7 @@
 
 ## Informações gerais
 
-* **Disciplina:** : TII
+* **Disciplina:** : TII Sistemas Inteligentes
 * **Ano/Semestre:** 2026/2
 
 ## Alunos integrantes da equipe
