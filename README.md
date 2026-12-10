@@ -68,8 +68,7 @@ d)Clique em Analisar
 ## Estrutura do repositório
 
 * **`/Codigo`** — Código fonte da aplicação web 
-* **`/Divulgacao`** — Apresentação por slide e aplicação publicada no github apps
-* **`/Artefatos`** - Nosso ISCanvas do projeto
+* **`/Divulgacao`** — Apresentação por slide e aplicação publicada no github apps e Canvas do projeto Trânsito Inteligente, apresentando o modelo de negócio, a proposta de valor, o público-alvo, os problemas identificados e a solução proposta.
 * **`/Documentaocao`** - Contextualização da problema tratato, além de todos requisitos e ferramentas utilizadas
 
 ## Uso de Inteligência Artificial de forma auxíliar:
