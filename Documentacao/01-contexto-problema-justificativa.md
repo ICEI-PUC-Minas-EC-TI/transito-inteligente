@@ -1,41 +1,30 @@
-# Contexto, Problema e Justificativa
+# Contexto
 
-Preencha as seções abaixo conforme as orientações da disciplina. Este conteúdo pode ser incorporado a relatórios parciais ou ao relatório final do projeto.
-
----
-
-## Contexto
-
-[Apresente o tema do projeto e o cenário em que ele se insere. Explique brevemente a área, o público ou o ambiente relacionado ao trabalho.]
-
----
+O projeto Trânsito Inteligente utiliza inteligência artificial para auxiliar na análise de informações relacionadas ao trânsito, permitindo o processamento de textos, imagens e áudios enviados pelos usuários.
 
 ## Problema
 
-[Descreva o problema, necessidade, oportunidade ou desafio que o projeto busca resolver ou investigar.]
-
----
+A dificuldade de interpretar e organizar informações sobre acidentes, congestionamentos e outros problemas no trânsito pode prejudicar a identificação de ocorrências e possíveis riscos.
 
 ## Objetivos
 
 ### Objetivo geral
 
-[Descreva, em uma frase ou parágrafo curto, o principal objetivo do projeto.]
+Desenvolver uma aplicação que utilize inteligência artificial para analisar informações sobre o trânsito e facilitar a identificação de ocorrências.
 
 ### Objetivos específicos
 
-* [Objetivo específico 1]
-* [Objetivo específico 2]
-* [Objetivo específico 3]
-
----
+- Implementar a análise de textos, imagens e áudios.
+- Utilizar inteligência artificial para interpretar as informações recebidas.
+- Apresentar resultados de maneira organizada e compreensível.
 
 ## Justificativa
 
-[Explique a relevância do projeto. Por que desenvolver esta solução? Quais benefícios técnicos, sociais, acadêmicos, econômicos ou educacionais ela pode trazer?]
-
----
+O projeto busca utilizar a tecnologia para facilitar a análise de ocorrências no trânsito, demonstrando como a inteligência artificial pode contribuir para a mobilidade urbana e para a organização de informações.
 
 ## Público-alvo
 
-[Indique quem são os usuários, beneficiários ou interessados na solução proposta.]
+- Órgãos públicos.
+- Agentes de trânsito.
+- Profissionais de mobilidade urbana.
+- População em geral.
