@@ -1,20 +1,13 @@
 cff-version: 1.2.0
 message: Please cite this software using these metadata.
 
-# title: "Trânsito Inteligente - Análise de ocorrências com IA"
-
 title: Trânsito Inteligente - Análise de ocorrências com IA
-
-# abstract: Descrição completa do projeto (até 500 caracteres)
 
 abstract: >
   O Trânsito Inteligente é um MVP que usa Inteligência Artificial para ajudar na análise e no controle do trânsito urbano. O sistema avalia o fluxo de
   veículos e congestionamentos, sugere ajustes no tempo dos semáforos e permite analisar ocorrências pela web usando a API Gemini por texto, imagem e áudio,
   além de tirar dúvidas sobre o projeto e gerar métricas. Feito em HTML e JavaScript.
 
-# Adicione ou remova autores conforme a composição da equipe.
-# Para cada integrante, preencha family-names com o sobrenome e given-names com os demais nomes.
-# Mantenha os professores como autores quando essa for a orientação da disciplina.
 authors:
   - family-names: Nascimento da Silva
     given-names: Breno
@@ -30,4 +23,3 @@ keywords:
 repository-code: 
 license: CC-BY-4.0
 version: 1.0.0
-# date-released: 2026-12-09
