@@ -1,59 +1,72 @@
-# [SIGLA/Nome do projeto] - [Descrição curta do projeto, até 80 caracteres]
+# Smart Traffic - Semáforo inteligente que analisa ocorrências de trânsito, resume e trás soluções
 
-Template para Trabalhos Interdisciplinares (TI) do curso de Engenharia de Computação. Este repositório deve ser clonado e preenchido conforme as orientações de cada disciplina.
-
-> **Orientação importante:** preencha corretamente o arquivo `CITATION.cff`.
-> O campo `title` deve seguir o mesmo título usado neste README:
-> `"[SIGLA/Nome] - Descrição curta do projeto (até 80 caracteres)"`.
-> Adicione ou remova autores conforme a composição da equipe.
 
 ## Informações gerais
 
-* **Disciplina:** [Ex.: TI I, TI II, TI III]
-* **Ano/Semestre:** [Ex.: 2026/1, 2026/2]
+* **Disciplina:** : TII
+* **Ano/Semestre:** 2026/2
 
 ## Alunos integrantes da equipe
 
-* [Nome completo do aluno 1]
-* [Nome completo do aluno 2]
-* [Adicione ou remova integrantes conforme a equipe]
+* Breno Nascimento da Silva
+* Samuel Duarte de Sousa Santos
+  
 
 ## Professores responsáveis
 
-* [Nome completo do professor 1]
-* [Nome completo do professor 2]
+* Sandro Jerônimo de Almeida
+
 
 ## Resumo
 
-[Escreva um ou dois parágrafos resumindo o objetivo do seu projeto.]
+Nosso projeto tem como objetivo aprimorar o tránsito no Brasil, com o intuito de otimizar o tempo gasto em engarrafamentos, priorizando a segurança do usuário e dos demais agentes de transíto.
 
 ## Problema
 
-[Descreva o problema investigado ou resolvido pelo projeto. Explique a necessidade, oportunidade ou desafio identificado.]
+Atualmente, o Brasil enfrenta sérios problemas relacionados ao trânsito urbano. Uma
+demonstração disso é um levantamento realizado pela Confederação Nacional da Indústria
+(CNI), que revelou que 36% dos brasileiros que vivem em grandes cidades passam mais de
+uma hora por dia no trânsito.
 
 ## Solução proposta
 
-[Explique a solução proposta. Informe se o projeto é um sistema embarcado, dispositivo, circuito, aplicação, plataforma, algoritmo, modelo ou uma combinação de hardware e software.]
+A solução proposta para o projeto Trânsito Inteligente consiste no desenvolvimento de uma aplicação de software que utiliza Inteligência Artificial generativa para analisar informações relacionadas ao trânsito.
+
+A aplicação permite que o usuário envie dados em diferentes formatos, como textos, imagens e áudios. Por meio da integração com a API do Google Gemini, o sistema interpreta essas informações e apresenta respostas, descrições e análises que podem auxiliar na identificação de problemas e na compreensão de situações do trânsito.
+
+O projeto é classificado principalmente como uma aplicação web, desenvolvida com HTML, CSS e JavaScript, integrada a um serviço externo de Inteligência Artificial. Não se trata de um sistema embarcado, dispositivo ou circuito eletrônico, pois não depende de hardware específico para seu funcionamento
 
 ## Arquitetura da solução
 
-[Descreva os principais componentes da solução e como eles se integram: hardware (sensores, atuadores, microcontroladores, alimentação), firmware, software, banco de dados, APIs, serviços externos, algoritmos ou módulos. Inclua um diagrama de blocos, quando aplicável.]
+O Trânsito Inteligente é uma aplicação web desenvolvida com HTML, CSS e JavaScript, integrada à API do Google Gemini.
+
+O usuário pode enviar textos, imagens ou áudios para análise. O JavaScript prepara os dados e os envia à API, que processa as informações e retorna os resultados, exibidos na interface. O sistema também possui métricas para avaliar os dados e um histórico das análises.
+
+O fluxo de funcionamento é: Usuário → Interface Web → JavaScript → API Gemini → Resultados.
+
+A solução é exclusivamente de software, sem utilização de hardware ou banco de dados externo.
 
 ## Tecnologias utilizadas
 
-* **Hardware:** [Ex.: ESP32, Arduino, Raspberry Pi, sensores, módulos de comunicação. Deixe em branco se não houver.]
-* **Linguagens:** [Ex.: C, C++, Python, JavaScript]
-* **Frameworks/Bibliotecas:** [Ex.: FreeRTOS, PlatformIO, React, Node.js, Flask]
-* **Ferramentas:** [Ex.: Git, KiCad, Proteus, Wokwi, Docker, VS Code]
+* **Linguagens:** JavaScript e HTML
+* **Ferramentas:** Vscode, github, Gemini como I.A e chave API
 
 ## Instruções de utilização
 
-[Assim que a primeira versão do sistema estiver disponível, complemente esta seção com as instruções de utilização. Se aplicável, organize em subtítulos: **Montagem** do hardware, **Gravação do firmware**, **Instalação e execução do software**, **Testes**.]
+Para a utilização da aplicação Web, são necessários inicialmente o navegador atualizado e uma chave API do google gemini. Para configurar basta baixar o repositório para o computador, abrir o arquivo .html, abrir em uma IDE com o vscode e executar a aplicação por meio da extensão "Live Server" e aplicar sua chave API no campo indicado.
+
+Utilização:
+
+a)Acesse a tela de análise de ocorrências
+
+b)Escolha o tipo de entrada, seja texto, áudio ou imagem
+
+c)Marque a opção de consentimento para o envio de dados para API
+
+d)Clique em Analisar
 
 ## Estrutura do repositório
 
-* **`/Codigo`** — Firmware, aplicações, scripts, simulações, testes e demais arquivos necessários para executar ou reproduzir a solução. Organize esta pasta conforme as exigências da disciplina e a natureza do projeto.
-* **`/Hardware`** — Esquemáticos, PCBs, lista de materiais (BOM), datasheets e mecânica. *(Apague esta pasta se o projeto não envolver hardware.)*
-* **`/Documentacao`** — Relatórios, requisitos, arquitetura, testes e documentação técnica.
-* **`/Artefatos`** — Atas, canvas, diagramas, protótipos, especificações e demais artefatos produzidos.
-* **`/Divulgacao`** — Apresentações, vídeos, fotos e materiais de divulgação.
+* **`/Codigo`** — Código fonte da aplicação web 
+* **`/Divulgacao`** — Apresentação por slide e apçicação publicada no github apps
+
