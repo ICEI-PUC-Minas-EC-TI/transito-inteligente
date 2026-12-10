@@ -1,5 +1,6 @@
 # Transito Inteligente - Semáforo inteligente que analisa ocorrências de trânsito, resume e trás soluções
 
+Link da aplicação: https://brenons2607.github.io/smart-t/
 
 ## Informações gerais
 
