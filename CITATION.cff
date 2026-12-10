@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: Please cite this software using these metadata.
-# title: Sigla/Nome + descrição curta (até 80 caracteres)
+# title: "Trânsito Inteligente - Análise de ocorrências com IA"
 title: "[SIGLA/Nome] - Descrição curta do projeto (até 80 caracteres)"
 # abstract: Descrição completa do projeto (até 500 caracteres)
 abstract: "[Descrição completa do projeto, até 500 caracteres. Descreva o objetivo, a solução proposta, as tecnologias utilizadas e os principais resultados.]"
@@ -8,8 +8,8 @@ abstract: "[Descrição completa do projeto, até 500 caracteres. Descreva o obj
 # Para cada integrante, preencha family-names com o sobrenome e given-names com os demais nomes.
 # Mantenha os professores como autores quando essa for a orientação da disciplina.
 authors:
-  - family-names: 
-    given-names: 
+  - family-names: Nascimento da Silva
+    given-names: Breno
   - family-names: 
     given-names: 
   - family-names: 
@@ -29,10 +29,9 @@ authors:
     family-names: 
     given-names: 
 keywords:
-  - 
-  - 
+  - Inteligência Artificial
+  - Mobilidade Urbana
 repository-code: 
 license: CC-BY-4.0
 version: 1.0.0
-# date-released: data da entrega final, no formato AAAA-MM-DD
-date-released: AAAA-MM-DD
+# date-released: 2026-12-09
