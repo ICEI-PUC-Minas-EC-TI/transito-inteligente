@@ -1,4 +1,4 @@
-# Smart Traffic - Semáforo inteligente que analisa ocorrências de trânsito, resume e trás soluções
+# Transito Inteligente - Semáforo inteligente que analisa ocorrências de trânsito, resume e trás soluções
 
 
 ## Informações gerais
