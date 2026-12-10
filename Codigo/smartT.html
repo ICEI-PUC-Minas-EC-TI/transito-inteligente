@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trânsito Inteligente — Sprint 3</title>
+<!-- Parte Estética da web -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f5f9;
+            color: #222;
+        }
+
+        header {
+            background: #12355b;
+            color: white;
+            padding: 15px 20px;
+        }
+
+        header h1 { margin: 0 0 10px 0; font-size: 22px; }
+
+        nav button {
+            background: #1f5a96;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            margin-right: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        nav button:hover { background: #2a74c0; }
+
+        main { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+
+        .tela { display: none; }
+        .tela.ativa { display: block; }
+
+        .cartao {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+
+        .aviso {
+            background: #fff4d6;
+            border-left: 5px solid #e0a800;
+            padding: 10px 14px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .campo-chave { margin-top: 8px; font-size: 14px; }
+        .campo-chave input { width: 260px; padding: 4px; }
+
+        textarea { width: 100%; height: 100px; box-sizing: border-box; padding: 6px; }
+        select { padding: 5px; }
+
+        .acao {
+            background: #12355b;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .acao:disabled { background: #999; cursor: not-allowed; }
+
+        .resultado, pre {
+            white-space: pre-wrap;
+            background: #f7f9fc;
+            border: 1px solid #d5dce6;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: inherit;
+            min-height: 20px;
+        }
+
+        pre { font-family: Consolas, monospace; font-size: 13px; }
+
+        .oculto { display: none; }
+        .erro { color: #b00020; }
+
+        #previaImagem { max-width: 100%; max-height: 260px; margin-top: 10px; }
+        #previaAudio { margin-top: 10px; width: 100%; }
+
+        details { border-bottom: 1px solid #ddd; padding: 6px 0; }
+        summary { cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Trânsito Inteligente</h1>
+    <nav>
+        <button onclick="mostrarTela('telaInicio')">Painel inicial</button>
+        <button onclick="mostrarTela('telaAnalise')">Análise de ocorrências</button>
+        <button onclick="mostrarTela('telaPerguntas')">Perguntas sobre o projeto</button>
+    </nav>
+
+    <!-- Cada usuário coloca sua própria chave da API -->
+    <div class="campo-chave">
+        Chave da API Gemini:
+        <input type="password" id="apiKey" placeholder="Cole sua chave aqui">
+        (usada só nesta página, não é salva)
+    </div>
+</header>
+
+<main>
+
+    <div class="aviso">
+        <strong>Aviso:</strong> os resultados são gerados por inteligência artificial e podem conter
+        erros ou imprecisões. Este é um MVP de apoio à análise de ocorrências e
+        <strong>não substitui profissionais, autoridades de trânsito ou serviços de emergência</strong>.
+        Toda análise deve ser revisada por uma pessoa.
+    </div>
+
+    <!-- TELA 1: PAINEL INICIAL -->
+    <section id="telaInicio" class="tela ativa">
+        <div class="cartao">
+            <h2>Bem-vindo ao Trânsito Inteligente</h2>
+            <p>
+                O Trânsito Inteligente é um MVP que usa inteligência artificial para ajudar na
+                análise de ocorrências de trânsito. A IA interpreta o relato de uma situação,
+                identifica seus elementos principais, aponta possíveis riscos e sugere providências.
+            </p>
+            <p>Você pode descrever a ocorrência de três formas:</p>
+            <ul>
+                <strong>Texto</strong> : Processamento de Linguagem Natural (PLN).
+                <br>
+                <strong>Imagem</strong> : Visão Computacional.
+                <br>
+                <strong>Áudio</strong> : Reconhecimento de Fala (Speech-to-Text).
+                <br>
+            </ul>
+            <button class="acao" onclick="mostrarTela('telaAnalise')">Ir para a análise de ocorrências</button>
+            <button class="acao" onclick="mostrarTela('telaPerguntas')">Tirar dúvidas sobre o projeto</button>
+        </div>
+
+        <div class="cartao">
+            <h3>Privacidade e uso responsável</h3>
+            <ul>
+                Imagens e áudios são enviados à API do Google Gemini para serem analisados.
+                Antes de enviar, confirme que você tem o direito de usar o material.
+                Evite enviar rostos, placas de veículos, nomes, CPF, telefones, endereços
+                ou outros dados pessoais. Quando possível, use arquivos sem pessoas identificáveis.
+                Nada é gravado por este sistema: o histórico fica apenas na memória do navegador
+                e some ao recarregar a página.
+                A IA pode errar ou interpretar mal uma imagem ou um áudio. Ela não deve ser usada
+                para culpar pessoas, punir ou tomar decisões automáticas.
+            </ul>
+        </div>
+    </section>
+
+    <!-- TELA 2: ANÁLISE DE OCORRÊNCIAS -->
+    <section id="telaAnalise" class="tela">
+        <div class="cartao">
+            <h2>Análise de ocorrências</h2>
+
+            <label for="tipoAnalise">Tipo de análise:</label>
+            <select id="tipoAnalise" onchange="trocarTipo()">
+                <option value="texto">Texto</option>
+                <option value="imagem">Imagem</option>
+                <option value="audio">Áudio</option>
+            </select>
+
+            <!-- Campo para escrever a descrição da ocorrência -->
+            <div id="entradaTexto">
+                <p>Descreva a situação de trânsito:</p>
+                <textarea id="descricao"
+                    placeholder="Ex.: Um veículo colidiu com uma motocicleta em um cruzamento. Há uma pessoa caída na pista e o trânsito está congestionado."></textarea>
+            </div>
+
+            <!-- Campo para escolher uma imagem -->
+            <div id="entradaImagem" class="oculto">
+                <p>Escolha uma imagem da ocorrência (JPG, PNG ou WEBP, até 10 MB):</p>
+                <input type="file" id="arquivoImagem" accept="image/png,image/jpeg,image/webp">
+                <br>
+                <img id="previaImagem" class="oculto" alt="Prévia da imagem escolhida">
+            </div>
+
+            <!-- Campo para escolher um áudio -->
+            <div id="entradaAudio" class="oculto">
+                <p>Escolha um áudio com o relato (WAV, MP3, AAC, OGG ou FLAC, até 15 MB):</p>
+                <input type="file" id="arquivoAudio" accept="audio/wav,audio/mpeg,audio/mp3,audio/aac,audio/ogg,audio/flac,audio/aiff">
+                <br>
+                <audio id="previaAudio" class="oculto" controls></audio>
+            </div>
+
+            <p>
+                <input type="checkbox" id="consentimento">
+                <label for="consentimento">
+                    Entendo que o conteúdo será enviado à API Gemini, tenho autorização para usá-lo,
+                    não incluí dados pessoais desnecessários e vou revisar o resultado antes de usá-lo.
+                </label>
+            </p>
+
+            <button class="acao" id="btnAnalisar" onclick="analisar()">Analisar ocorrência</button>
+        </div>
+
+        <div class="cartao">
+            <h3>Resultado da IA</h3>
+            <div id="resultadoAnalise" class="resultado">Nenhuma análise realizada.</div>
+            <p style="font-size:13px;">Conteúdo gerado por IA. Pode conter imprecisões. Requer revisão humana.</p>
+        </div>
+
+        <div class="cartao">
+            <h3>Métricas da última análise</h3>
+            <pre id="metricasAnalise">Nenhuma análise realizada.</pre>
+        </div>
+
+        <div class="cartao">
+            <h3>Histórico das análises</h3>
+            <div id="historicoAnalises">Nenhuma análise realizada.</div>
+        </div>
+    </section>
+
+    <!-- Tela de perguntas sobre o projeto -->
+    <section id="telaPerguntas" class="tela">
+        <div class="cartao">
+            <h2>Perguntas sobre o projeto</h2>
+            <p>Faça perguntas sobre o funcionamento do Trânsito Inteligente, suas ferramentas, o uso de IA e as métricas.</p>
+
+            <textarea id="pergunta"></textarea>
+            <br>
+            <button class="acao" id="btnPerguntar" onclick="enviarPergunta()">Perguntar</button>
+        </div>
+
+        <div class="cartao">
+            <h3>Resposta da IA</h3>
+            <div id="resposta" class="resultado"></div>
+        </div>
+
+        <div class="cartao">
+            <h3>Histórico de perguntas</h3>
+            <div id="historico">Nenhuma pergunta realizada.</div>
+        </div>
+
+        <div class="cartao">
+            <h3>Métricas</h3>
+            <pre id="metricas"></pre>
+        </div>
+    </section>
+
+</main>
+
+<script>
+
+
+const URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions";
+const MODELO = "gemini-3.5-flash-lite";
+
+// Limite de tamanho dos arquivos que podem ser enviados
+const LIMITE_IMAGEM_MB = 10;
+const LIMITE_AUDIO_MB = 15;
+
+// Informações sobre o projeto que serão enviadas junto com a pergunta
+const contexto = `
+O projeto Trânsito Inteligente utiliza inteligência artificial para auxílio sobre o
+controle do trânsito.
+
+O projeto tem como objetivo analisa as informações sobre veículos e congestionamentos,
+criando classificações do trânsito como leve, moderado ou intenso além disso recomenda
+ajustes no tempo dos semáforos, levando a segurança em conta o tempo todo.
+O sistema considera as vias Norte/Sul e Leste/Oeste, como em um cruzamento.
+
+Os clientes interessados no projeto podem ser prefeituras, órgãos de trânsito e concessionárias.
+
+As receitas podem vir de assinaturas, licenças e contratos.
+Os custos incluem desenvolvimento, servidores, hospedagem e APIs.
+
+Na Sprint 3, o sistema ganhou a tela de Análise de ocorrências, com três ferramentas:
+1. Análise textual (Processamento de Linguagem Natural): o usuário descreve a situação e a IA resume, identifica elementos, riscos e sugere providências.
+2. Análise de imagens (Visão Computacional): o usuário envia uma foto e a IA descreve apenas o que é visível, como veículos, obstáculos, danos e sinalização, e aponta riscos.
+3. Análise de áudio (Reconhecimento de Fala): o usuário envia um relato falado e a IA transcreve, resume e aponta riscos.
+As três ferramentas usam a API Gemini, chamada diretamente pelo navegador com JavaScript. O usuário digita a própria chave da API, que não fica no código.
+O sistema mantém um histórico das análises na memória do navegador.
+O sistema é um MVP de apoio e não substitui profissionais nem serviços de emergência. A IA pode errar e os resultados precisam de revisão humana.
+
+Métricas calculadas a partir das respostas reais da IA:
+M1 estimativa de tokens comparada ao uso real informado pela API; M2 contagem de palavras; M3 contagem de frases;
+M4 termos do projeto encontrados; M5 cobertura dos termos do projeto; M6 diversidade lexical;
+M7 razão de expansão (tamanho da resposta dividido pelo da pergunta); M8 sobreposição de palavras relevantes entre pergunta e resposta.
+
+Regras para responder:
+Responda somente perguntas relacionadas ao projeto Trânsito Inteligente.
+Considere o funcionamento do sistema, trânsito, semáforos, inteligência artificial aplicada ao trânsito, clientes, custos, receitas, ferramentas, métricas e privacidade.
+Se a pergunta não estiver relacionada ao projeto, informe que só pode responder perguntas relacionadas ao projeto Trânsito Inteligente.
+Não responda perguntas fora desse escopo.
+Responda em texto simples, sem usar markdown.
+`;
+
+// Instruções que a IA recebe para cada tipo de análise
+const INSTRUCAO_TEXTO = `
+Você é um assistente de apoio à análise de ocorrências de trânsito.
+Leia a descrição abaixo e responda em português, em texto simples (sem markdown), com estas seções:
+
+Resumo: um resumo curto da ocorrência.
+Elementos: veículos, pessoas, local e condições mencionados.
+Possíveis riscos: riscos para pessoas e para o trânsito.
+Providências Sugeridas: ações adequadas, incluindo acionar serviços de emergência quando houver vítimas.
+
+Use apenas o que está na descrição. Se uma informação não foi dita, escreva "não informado".
+Se o texto não descrever uma ocorrência de trânsito, diga isso e não faça a análise.
+Lembre que sua análise é apenas apoio e precisa de revisão humana.
+
+Descrição do usuário:
+`;
+
+const INSTRUCAO_IMAGEM = `
+Você é um assistente de apoio à análise de ocorrências de trânsito.
+Analise a imagem enviada e responda em português, em texto simples (sem markdown), com estas seções:
+
+DESCRIÇÃO DA SITUAÇÃO: o que é possível observar na imagem.
+ELEMENTOS VISÍVEIS: veículos, obstáculos, danos, sinalização, pessoas e condições da via que aparecem.
+POSSÍVEIS RISCOS: riscos que podem ser percebidos pelo que está visível.
+OBSERVAÇÕES E LIMITAÇÕES: o que não dá para saber só pela imagem.
+
+Regras: descreva somente o que realmente aparece na imagem. Não invente informações.
+Não identifique pessoas pelo rosto e não tente ler placas de veículos.
+Se a imagem não for de uma situação de trânsito, diga isso.
+Sua análise é apenas apoio e precisa de revisão humana.
+`;
+
+const INSTRUCAO_AUDIO = `
+Você é um assistente de apoio à análise de ocorrências de trânsito.
+Ouça o áudio enviado e responda em português, em texto simples (sem markdown), com estas seções:
+
+TRANSCRIÇÃO: o que foi dito no áudio, da forma mais fiel possível.
+RESUMO DO RELATO: resumo curto da ocorrência relatada.
+INFORMAÇÕES IMPORTANTES: local, veículos, pessoas e condições citados.
+POSSÍVEIS RISCOS: riscos para pessoas e para o trânsito.
+
+Regras: use apenas o que foi dito. Se algo não foi dito, escreva "não informado".
+Trechos que não dá para entender devem ser marcados como [inaudível].
+Se o áudio não for um relato de ocorrência de trânsito, diga isso.
+Sua análise é apenas apoio e precisa de revisão humana.
+`;
+
+
+//Métricas (Aproveitamos da Sprint 2 e ajustamos)
+
+// M1. Estima a quantidade de tokens
+// Breno Nascimento
+function estimarTokens(texto) {
+    return Math.ceil(texto.length / 4);
+}
+
+// M1. Calcula a diferença entre a quantidade estimada e a real
+// Breno Nascimento
+function calcularErro(estimado, real) {
+    if (real == 0) {
+        return 0;
+    }
+
+    return Math.abs(estimado - real) / real * 100;
+}
+
+// M2. Conta as palavras do texto
+// Samuel Duarte
+function contarPalavras(texto) {
+    let quantidade = 0;
+    let dentroDaPalavra = false;
+
+    // Percorre o texto para contar quando uma nova palavra começa
+    for (let i = 0; i < texto.length; i++) {
+        let caractere = texto[i];
+
+        if (caractere == " " || caractere == "\n" ||
+            caractere == "\t" || caractere == "\r") {
+            dentroDaPalavra = false;
+        } else {
+            if (dentroDaPalavra == false) {
+                quantidade++;
+                dentroDaPalavra = true;
+            }
+        }
+    }
+
+    return quantidade;
+}
+
+// M3. Conta a quantidade de frases
+// Samuel Duarte
+function contarFrases(texto) {
+    let quantidade = 0;
+
+    // Procura os sinais que indicam o final de uma frase
+    for (let i = 0; i < texto.length; i++) {
+        if (texto[i] == "." || texto[i] == "!" ||
+            texto[i] == "?") {
+            quantidade++;
+        }
+    }
+
+    return quantidade;
+}
+
+// M4. Conta quantos termos relacionados ao projeto aparecem no texto
+// Breno Nascimento
+function contarTermos(texto) {
+    const termos = [
+        "trânsito",
+        "semáforos",
+        "veículos",
+        "congestionamento",
+        "fluxo",
+        "visão computacional",
+        "inteligência artificial",
+        "Norte/Sul",
+        "Leste/Oeste"
+    ];
+
+    let encontrados = 0;
+    let textoMinusculo = texto.toLowerCase();
+
+    // Verifica se cada termo aparece na resposta
+    for (let i = 0; i < termos.length; i++) {
+        if (textoMinusculo.includes(termos[i].toLowerCase())) {
+            encontrados++;
+        }
+    }
+
+    return encontrados;
+}
+
+// M5. Calcula a porcentagem de termos encontrados
+// Samuel Duarte
+function calcularCobertura(termosEncontrados) {
+    return termosEncontrados / 9 * 100;
+}
+
+// M6. Calcula a diversidade de palavras da resposta
+// Breno Nascimento
+function calcularDiversidade(texto) {
+    let palavras = [];
+    let palavra = "";
+    let quantidade = 0;
+    let dentroDaPalavra = false;
+
+    // Percorre o texto e vai juntando os caracteres para formar as palavras
+    for (let i = 0; i < texto.length; i++) {
+        let caractere = texto[i].toLowerCase();
+
+        if (caractere == " " || caractere == "\n" ||
+            caractere == "\t" || caractere == "\r") {
+
+            if (palavra != "") {
+                palavras.push(palavra);
+                palavra = "";
+            }
+        } else if (caractere == "." || caractere == "," ||
+                   caractere == "!" || caractere == "?" ||
+                   caractere == ";" || caractere == ":" ||
+                   caractere == "(" || caractere == ")" ||
+                   caractere == '"' || caractere == "'") {
+
+            if (palavra != "") {
+                palavras.push(palavra);
+                palavra = "";
+            }
+        } else {
+            palavra += caractere;
+        }
+    }
+
+    // Guarda a última palavra caso o texto não termine com espaço
+    if (palavra != "") {
+        palavras.push(palavra);
+    }
+
+    // Compara as palavras para descobrir quantas são diferentes
+    for (let i = 0; i < palavras.length; i++) {
+        let repetida = false;
+
+        for (let j = 0; j < i; j++) {
+            if (palavras[i] == palavras[j]) {
+                repetida = true;
+                break;
+            }
+        }
+
+        if (repetida == false) {
+            quantidade++;
+        }
+    }
+
+    if (palavras.length == 0) {
+        return 0;
+    }
+
+    return quantidade / palavras.length * 100;
+}
+
+
+// M7. Compara o tamanho da pergunta com o tamanho da resposta
+// Breno Nascimento
+function calcularExpansao(pergunta, resposta) {
+    if (pergunta.length == 0) {
+        return 0;
+    }
+
+    return resposta.length / pergunta.length;
+}
+
+// M8. Verifica quantas palavras importantes da pergunta aparecem na resposta
+// Samuel Duarte
+function calcularSobreposicao(pergunta, resposta) {
+    const stopwords = [
+        "de", "do", "da", "dos", "das", "a", "o", "as", "os",
+        "um", "uma", "uns", "umas", "e", "ou", "que", "em",
+        "no", "na", "nos", "nas", "para", "por", "com", "ao",
+        "aos", "é", "ser", "se", "como", "qual", "quais"
+    ];
+
+    let palavrasPergunta = [];
+    let palavrasResposta = [];
+    let palavra = "";
+
+    // Separa as palavras da pergunta
+    for (let i = 0; i < pergunta.length; i++) {
+        let caractere = pergunta[i].toLowerCase();
+
+        if (caractere == " " || caractere == "\n" ||
+            caractere == "\t" || caractere == "\r" ||
+            caractere == "." || caractere == "," ||
+            caractere == "!" || caractere == "?" ||
+            caractere == ";" || caractere == ":" ||
+            caractere == "(" || caractere == ")" ||
+            caractere == '"' || caractere == "'") {
+
+            if (palavra != "") {
+                palavrasPergunta.push(palavra);
+                palavra = "";
+            }
+        } else {
+            palavra += caractere;
+        }
+    }
+
+    if (palavra != "") {
+        palavrasPergunta.push(palavra);
+    }
+
+    // Faz a mesma separação com as palavras da resposta
+    palavra = "";
+
+    for (let i = 0; i < resposta.length; i++) {
+        let caractere = resposta[i].toLowerCase();
+
+        if (caractere == " " || caractere == "\n" ||
+            caractere == "\t" || caractere == "\r" ||
+            caractere == "." || caractere == "," ||
+            caractere == "!" || caractere == "?" ||
+            caractere == ";" || caractere == ":" ||
+            caractere == "(" || caractere == ")" ||
+            caractere == '"' || caractere == "'") {
+
+            if (palavra != "") {
+                palavrasResposta.push(palavra);
+                palavra = "";
+            }
+        } else {
+            palavra += caractere;
+        }
+    }
+
+    if (palavra != "") {
+        palavrasResposta.push(palavra);
+    }
+
+    let relevantes = [];
+
+    // Guarda as palavras da pergunta que não são comuns nem repetidas
+    for (let i = 0; i < palavrasPergunta.length; i++) {
+        let comum = false;
+
+        for (let j = 0; j < stopwords.length; j++) {
+            if (palavrasPergunta[i] == stopwords[j]) {
+                comum = true;
+                break;
+            }
+        }
+
+        let repetida = false;
+
+        for (let j = 0; j < relevantes.length; j++) {
+            if (palavrasPergunta[i] == relevantes[j]) {
+                repetida = true;
+                break;
+            }
+        }
+
+        if (palavrasPergunta[i] != "" &&
+            comum == false && repetida == false) {
+            relevantes.push(palavrasPergunta[i]);
+        }
+    }
+
+    if (relevantes.length == 0) {
+        return 0;
+    }
+
+    let encontradas = 0;
+
+    // Compara as palavras importantes com as palavras da resposta
+    for (let i = 0; i < relevantes.length; i++) {
+        for (let j = 0; j < palavrasResposta.length; j++) {
+            if (relevantes[i] == palavrasResposta[j]) {
+                encontradas++;
+                break;
+            }
+        }
+    }
+
+    return encontradas / relevantes.length * 100;
+}
+
+
+function montarMetricas(textoEntrada, textoUsuario, texto, usage, temMidia) {
+    // Calcula a estimativa de tokens da entrada e da resposta
+    let tokensEntrada = estimarTokens(textoEntrada);
+    let tokensSaida = estimarTokens(texto);
+    let tokensTotal = tokensEntrada + tokensSaida;
+
+    let resultadoM1 = "M1 — Estimativa de tokens\n";
+
+    if (temMidia) {
+        // Para imagem e áudio, não conseguimos estimar os tokens apenas pelo tamanho do texto
+        resultadoM1 +=
+            "Entrada estimada (apenas o texto da instrução): " + tokensEntrada + "\n" +
+            "Resposta estimada: " + tokensSaida;
+    } else {
+        resultadoM1 +=
+            "Entrada estimada: " + tokensEntrada + "\n" +
+            "Resposta estimada: " + tokensSaida + "\n" +
+            "Total estimado: " + tokensTotal;
+    }
+
+    // Verifica se a API informou a quantidade real de tokens utilizados
+    if (usage &&
+        usage.total_input_tokens != null &&
+        usage.total_output_tokens != null) {
+
+        let entradaReal = usage.total_input_tokens;
+        let saidaReal = usage.total_output_tokens;
+        let totalReal = entradaReal + saidaReal;
+
+        resultadoM1 +=
+            "\nEntrada real: " + entradaReal +
+            "\nResposta real: " + saidaReal +
+            "\nTotal real: " + totalReal;
+
+        if (temMidia) {
+            resultadoM1 += "\nErro percentual: não calculado (a entrada tem imagem/áudio).";
+        } else {
+            resultadoM1 +=
+                "\nErro percentual: " +
+                calcularErro(tokensTotal, totalReal).toFixed(2) + "%";
+        }
+    } else {
+        resultadoM1 += "\nUso real de tokens não informado.";
+    }
+
+    // Calcula as métricas de palavras, frases e termos
+    let palavrasEntrada = contarPalavras(textoUsuario);
+    let palavrasResposta = contarPalavras(texto);
+    let frases = contarFrases(texto);
+    let termos = contarTermos(texto);
+    let cobertura = calcularCobertura(termos);
+    let diversidade = calcularDiversidade(texto);
+
+    let linhasM2 = "\n\nM2 — Contagem de palavras";
+    if (textoUsuario != "") {
+        linhasM2 += "\nPalavras na entrada do usuário: " + palavrasEntrada;
+    }
+    linhasM2 += "\nPalavras na resposta: " + palavrasResposta;
+
+    // Calcula as métricas que precisam comparar a pergunta com a resposta
+    let linhasM7 = "";
+    let linhasM8 = "";
+
+    if (textoUsuario != "") {
+        let expansao = calcularExpansao(textoUsuario, texto);
+        let sobreposicao = calcularSobreposicao(textoUsuario, texto);
+
+        linhasM7 =
+            "\nTamanho da resposta / tamanho da pergunta: " + expansao.toFixed(2);
+        linhasM8 =
+            "\nPalavras relevantes da pergunta encontradas: " + sobreposicao.toFixed(2) + "%";
+    } else {
+        linhasM7 = "\nNão se aplica: a entrada não tem texto digitado pelo usuário.";
+        linhasM8 = "\nNão se aplica: a entrada não tem texto digitado pelo usuário.";
+    }
+
+    // Junta todas as métricas em um único texto para mostrar na tela
+    return resultadoM1 +
+        linhasM2 +
+
+        "\n\nM3 — Contagem de frases" +
+        "\nFrases na resposta: " + frases +
+
+        "\n\nM4 — Termos do projeto" +
+        "\nTermos encontrados: " + termos + " de 9" +
+
+        "\n\nM5 — Cobertura dos termos" +
+        "\nCobertura: " + cobertura.toFixed(2) + "%" +
+
+        "\n\nM6 — Diversidade lexical" +
+        "\nPalavras distintas em relação ao total: " +
+        diversidade.toFixed(2) + "%" +
+
+        "\n\nM7 — Razão de expansão" + linhasM7 +
+
+        "\n\nM8 — Sobreposição pergunta–resposta" + linhasM8;
+}
+
+
+//Navegamento de telas
+function mostrarTela(idTela) {
+    let telas = document.getElementsByClassName("tela");
+
+    // Percorre todas as telas e esconde elas
+    for (let i = 0; i < telas.length; i++) {
+        telas[i].classList.remove("ativa");
+    }
+
+    // Mostra somente a tela que foi escolhida
+    document.getElementById(idTela).classList.add("ativa");
+}
+
+// Troca o campo de entrada de acordo com o tipo de análise escolhido
+function trocarTipo() {
+    let tipo = document.getElementById("tipoAnalise").value;
+
+    // Primeiro esconde todos os campos
+    document.getElementById("entradaTexto").classList.add("oculto");
+    document.getElementById("entradaImagem").classList.add("oculto");
+    document.getElementById("entradaAudio").classList.add("oculto");
+
+    // Depois mostra somente o campo escolhido
+    if (tipo == "texto") {
+        document.getElementById("entradaTexto").classList.remove("oculto");
+    } else if (tipo == "imagem") {
+        document.getElementById("entradaImagem").classList.remove("oculto");
+    } else {
+        document.getElementById("entradaAudio").classList.remove("oculto");
+    }
+}
+
+
+//Conexão com API
+async function chamarGemini(entrada, chave) {
+    let respostaAPI = await fetch(URL_GEMINI, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": chave
+        },
+        body: JSON.stringify({
+            model: MODELO,
+            input: entrada
+        })
+    });
+
+    let dados = await respostaAPI.json();
+
+    // Verifica se aconteceu algum erro na requisição
+    if (!respostaAPI.ok) {
+        let detalhe = "";
+        if (dados.error && dados.error.message) {
+            detalhe = " — " + dados.error.message;
+        }
+        throw new Error("Erro ao consultar a API: " + respostaAPI.status + detalhe);
+    }
+
+    let texto = "";
+
+    // Verifica se a resposta veio diretamente no output_text
+    if (dados.output_text) {
+        texto = dados.output_text;
+    } 
+
+    // Caso contrário, procura a resposta dentro das etapas
+    else if (dados.steps) {
+        for (let i = dados.steps.length - 1; i >= 0; i--) {
+            let conteudo = dados.steps[i].content;
+
+            if (conteudo) {
+                for (let j = 0; j < conteudo.length; j++) {
+                    if (conteudo[j].text) {
+                        texto = conteudo[j].text;
+                        break;
+                    }
+                }
+            }
+
+            if (texto != "") {
+                break;
+            }
+        }
+    } 
+
+    // Verifica também se a resposta veio em outro formato
+    else if (dados.outputs) {
+        for (let i = dados.outputs.length - 1; i >= 0; i--) {
+            if (dados.outputs[i].text) {
+                texto = dados.outputs[i].text;
+                break;
+            }
+        }
+    }
+
+    // Verifica se encontrou algum texto na resposta
+    if (texto == "") {
+        throw new Error("A resposta da IA não foi encontrada.");
+    }
+
+    return { texto: texto, usage: dados.usage };
+}
+
+// Converte o arquivo escolhido para base64 antes de enviar para a API
+function arquivoParaBase64(arquivo) {
+    return new Promise(function (resolve, reject) {
+        let leitor = new FileReader();
+
+        leitor.onload = function () {
+            // Separa o conteúdo base64 do restante do resultado
+            let partes = leitor.result.split(",");
+            resolve(partes[1]);
+        };
+
+        // Mostra um erro caso não consiga ler o arquivo
+        leitor.onerror = function () {
+            reject(new Error("Não foi possível ler o arquivo."));
+        };
+
+        leitor.readAsDataURL(arquivo);
+    });
+}
+
+// Procura alguns dados pessoais que podem aparecer no texto
+function encontrarDadosSensiveis(texto) {
+    let achados = [];
+
+    if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(texto)) {
+        achados.push("possível CPF");
+    }
+    if (/\(?\d{2}\)?\s?9?\d{4}-?\d{4}/.test(texto)) {
+        achados.push("possível telefone");
+    }
+    if (/[\w.-]+@[\w.-]+\.\w+/.test(texto)) {
+        achados.push("e-mail");
+    }
+    if (/\b[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}\b/.test(texto)) {
+        achados.push("possível placa de veículo");
+    }
+
+    return achados;
+}
+
+
+//Histórico de analises
+let listaAnalises = [];
+
+function adicionarHistoricoAnalise(tipo, entrada, resultado, metricas) {
+    let agora = new Date();
+
+    // Adiciona a nova análise no começo da lista
+    listaAnalises.unshift({
+        hora: agora.toLocaleTimeString("pt-BR"),
+        tipo: tipo,
+        entrada: entrada,
+        resultado: resultado,
+        metricas: metricas
+    });
+
+    mostrarHistoricoAnalises();
+}
+
+function mostrarHistoricoAnalises() {
+    let area = document.getElementById("historicoAnalises");
+    area.innerHTML = "";
+
+    // Percorre as análises e mostra cada uma no histórico
+    for (let i = 0; i < listaAnalises.length; i++) {
+        let item = listaAnalises[i];
+
+        let detalhes = document.createElement("details");
+        let titulo = document.createElement("summary");
+        titulo.textContent = item.hora + " — " + item.tipo + " — " + item.entrada;
+        detalhes.appendChild(titulo);
+
+        let corpo = document.createElement("div");
+        corpo.className = "resultado";
+        corpo.textContent = item.resultado;
+        detalhes.appendChild(corpo);
+
+        let metricas = document.createElement("pre");
+        metricas.textContent = item.metricas;
+        detalhes.appendChild(metricas);
+
+        area.appendChild(detalhes);
+    }
+}
+
+
+//Parte das 3 ferramentas texto, imagem e áudio
+
+// Mostra uma prévia da imagem escolhida
+document.getElementById("arquivoImagem").addEventListener("change", function () {
+    let arquivo = this.files[0];
+    let previa = document.getElementById("previaImagem");
+
+    if (arquivo) {
+        previa.src = URL.createObjectURL(arquivo);
+        previa.classList.remove("oculto");
+    } else {
+        previa.classList.add("oculto");
+    }
+});
+
+// Mostra uma prévia do áudio escolhido
+document.getElementById("arquivoAudio").addEventListener("change", function () {
+    let arquivo = this.files[0];
+    let previa = document.getElementById("previaAudio");
+
+    if (arquivo) {
+        previa.src = URL.createObjectURL(arquivo);
+        previa.classList.remove("oculto");
+    } else {
+        previa.classList.add("oculto");
+    }
+});
+
+async function analisar() {
+    let tipo = document.getElementById("tipoAnalise").value;
+    let chave = document.getElementById("apiKey").value;
+    let areaResultado = document.getElementById("resultadoAnalise");
+    let painel = document.getElementById("metricasAnalise");
+    let botao = document.getElementById("btnAnalisar");
+
+    areaResultado.classList.remove("erro");
+
+    // Verifica se o usuário colocou a chave da API
+    if (chave.trim() == "") {
+        areaResultado.innerText = "Digite a chave da API Gemini no topo da página.";
+        areaResultado.classList.add("erro");
+        return;
+    }
+
+    // Verifica se o usuário aceitou os termos antes de enviar
+    if (document.getElementById("consentimento").checked == false) {
+        areaResultado.innerText = "Marque a caixa de consentimento para continuar.";
+        areaResultado.classList.add("erro");
+        return;
+    }
+
+    let entrada = "";        // O que será enviado para a IA
+    let textoUsuario = "";   // Texto digitado pelo usuário
+    let textoParaMetrica = ""; // Texto usado no cálculo das métricas
+    let temMidia = false;
+    let nomeTipo = "";
+    let resumoEntrada = "";
+
+    try {
+        //Parte da análise do texto
+        if (tipo == "texto") {
+            let descricao = document.getElementById("descricao").value;
+
+            if (descricao.trim() == "") {
+                throw new Error("Descreva a ocorrência no campo de texto.");
+            }
+
+            // Verifica se a descrição parece ter dados pessoais
+            let achados = encontrarDadosSensiveis(descricao);
+
+            if (achados.length > 0) {
+                let continuar = confirm(
+                    "Atenção: o texto parece conter dados pessoais (" + achados.join(", ") + ").\n" +
+                    "Esses dados serão enviados à API Gemini.\n\nDeseja continuar mesmo assim?"
+                );
+
+                if (continuar == false) {
+                    return;
+                }
+            }
+
+            textoUsuario = descricao;
+            textoParaMetrica = INSTRUCAO_TEXTO + descricao;
+            entrada = textoParaMetrica;
+            nomeTipo = "Texto";
+            resumoEntrada = descricao.length > 60 ? descricao.substring(0, 60) + "..." : descricao;
+        }
+
+        //Parte da Análise da imagem
+        else if (tipo == "imagem") {
+            let arquivo = document.getElementById("arquivoImagem").files[0];
+
+            if (!arquivo) {
+                throw new Error("Escolha uma imagem.");
+            }
+            if (arquivo.type.indexOf("image/") != 0) {
+                throw new Error("O arquivo escolhido não é uma imagem.");
+            }
+            if (arquivo.size > LIMITE_IMAGEM_MB * 1024 * 1024) {
+                throw new Error("A imagem é maior que " + LIMITE_IMAGEM_MB + " MB.");
+            }
+
+            areaResultado.innerText = "Lendo a imagem...";
+            let base64 = await arquivoParaBase64(arquivo);
+
+            textoParaMetrica = INSTRUCAO_IMAGEM;
+            entrada = [
+                { type: "text", text: INSTRUCAO_IMAGEM },
+                { type: "image", data: base64, mime_type: arquivo.type }
+            ];
+            temMidia = true;
+            nomeTipo = "Imagem";
+            resumoEntrada = arquivo.name;
+        }
+
+        //Parte da análise do áudio
+        else {
+            let arquivo = document.getElementById("arquivoAudio").files[0];
+
+            if (!arquivo) {
+                throw new Error("Escolha um arquivo de áudio.");
+            }
+            if (arquivo.type.indexOf("audio/") != 0) {
+                throw new Error("O arquivo escolhido não é um áudio.");
+            }
+            if (arquivo.size > LIMITE_AUDIO_MB * 1024 * 1024) {
+                throw new Error("O áudio é maior que " + LIMITE_AUDIO_MB + " MB.");
+            }
+
+            areaResultado.innerText = "Lendo o áudio...";
+            let base64 = await arquivoParaBase64(arquivo);
+
+            textoParaMetrica = INSTRUCAO_AUDIO;
+            entrada = [
+                { type: "text", text: INSTRUCAO_AUDIO },
+                { type: "audio", data: base64, mime_type: arquivo.type }
+            ];
+            temMidia = true;
+            nomeTipo = "Áudio";
+            resumoEntrada = arquivo.name;
+        }
+
+        // Envia a entrada escolhida para a API Gemini
+        areaResultado.innerText = "Analisando...";
+        botao.disabled = true;
+
+        let retorno = await chamarGemini(entrada, chave);
+        let texto = retorno.texto;
+
+        // Mostra a resposta da IA na tela
+        areaResultado.innerText = texto;
+
+        // Calcula as métricas da análise
+        let metricas = montarMetricas(textoParaMetrica, textoUsuario, texto, retorno.usage, temMidia);
+        painel.innerText = metricas;
+
+        // Adiciona o resultado ao histórico
+        adicionarHistoricoAnalise(nomeTipo, resumoEntrada, texto, metricas);
+
+    } catch (erro) {
+        // Mostra a mensagem caso aconteça algum erro
+        areaResultado.innerText = erro.message;
+        areaResultado.classList.add("erro");
+    } finally {
+        // Ativa o botão novamente depois que a análise terminar
+        botao.disabled = false;
+    }
+}
+
+
+
+//Parte de perguntas do projeto
+// Guarda o histórico das perguntas e respostas
+let historicoTexto = "";
+
+function adicionarHistorico(pergunta, resposta) {
+    historicoTexto =
+        "Pergunta: " + pergunta +
+        "\nResposta: " + resposta +
+        "\n\n" +
+        historicoTexto;
+
+    document.getElementById("historico").innerText = historicoTexto;
+}
+
+async function enviarPergunta() {
+    let pergunta = document.getElementById("pergunta").value;
+    let chave = document.getElementById("apiKey").value;
+
+    let areaResposta = document.getElementById("resposta");
+    let painel = document.getElementById("metricas");
+    let botao = document.getElementById("btnPerguntar");
+
+    areaResposta.classList.remove("erro");
+
+    // Verifica se a chave e a pergunta foram preenchidas
+    if (chave.trim() == "" || pergunta.trim() == "") {
+        areaResposta.innerText = "Preencha a chave (no topo da página) e a pergunta.";
+        areaResposta.classList.add("erro");
+        return;
+    }
+
+    areaResposta.innerText = "Pensando...";
+    botao.disabled = true;
+
+    try {
+        // Junta as informações do projeto com a pergunta do usuário
+        let entrada = contexto + "\nPergunta do usuário: " + pergunta;
+
+        let retorno = await chamarGemini(entrada, chave);
+        let texto = retorno.texto;
+
+        // Mostra a resposta e adiciona ao histórico
+        areaResposta.innerText = texto;
+        adicionarHistorico(pergunta, texto);
+
+        // Calcula as métricas da pergunta e da resposta
+        painel.innerText = montarMetricas(entrada, pergunta, texto, retorno.usage, false);
+
+    } catch (erro) {
+        // Mostra o erro caso a API não consiga responder
+        areaResposta.innerText = erro.message;
+        areaResposta.classList.add("erro");
+    } finally {
+        // Ativa o botão novamente depois da resposta
+        botao.disabled = false;
+    }
+}
+
+</script>
+</body>
+</html>
