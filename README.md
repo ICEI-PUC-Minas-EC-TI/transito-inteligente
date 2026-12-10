@@ -68,5 +68,12 @@ d)Clique em Analisar
 ## Estrutura do repositório
 
 * **`/Codigo`** — Código fonte da aplicação web 
-* **`/Divulgacao`** — Apresentação por slide e apçicação publicada no github apps
+* **`/Divulgacao`** — Apresentação por slide e aplicação publicada no github apps
+* **`/Artefatos`** - Nosso ISCanvas do projeto
+* **`/Documentaocao`** - Contextualização da problema tratato, além de todos requisitos e ferramentas utilizadas
+
+## Uso de Inteligência Artificial de forma auxíliar:
+
+Função Base64: auxílio na compreensão e implementação da conversão de arquivos de imagem e áudio para Base64. Contexto do Gemini: apoio no aprimoramento e organização das instruções/contexto enviadas à API, definindo como a I.A deveria analisar e devolver uma resposta. CSS e interface visual: Utilizamos para criar a parte estética e pra organização dos elementos.
+
 
